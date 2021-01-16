@@ -37,7 +37,6 @@ users:
     shell: /bin/bash
     homedir: /opt/stack
 
-     
 network:
   version: 1
   config:
@@ -57,7 +56,6 @@ runcmd:
  - mkdir -p /opt/stack/.cache/pip 
  - chmod 777 -R /opt/stack/.cache
  - echo 'export XDG_SESSION_TYPE=wayland' >> /opt/stack/.profile
- - echo 'export SERVICE_HOST=$(hostname)' >> /opt/stack/.profile
 
 power_state:
   delay: "+1"
