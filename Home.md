@@ -75,6 +75,12 @@ et vérifier la création de la VM avec la commande suivante :
 cat C:\Windows\System32\drivers\etc\hosts.ics
 ```
 
+Remarque : pour effacer une VM, il faut lancer les commandes suivantes :  
+```console
+multipass delete devstack
+multipass purge
+```
+
 ### PuTTY
 https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 
@@ -104,3 +110,11 @@ sed -i '/cmd_pip..upgrade/s/\\/--ignore-installed wheel \\/' inc/python
 ./stack.sh
 # et attendre 1h30
 ```
+
+### Téléchargement du fichier openrc.sh
+http://devstack.mshome.net/dashboard  
+admin  /  secret  
+cliquer en haut à droite, sur admin, puis télécharger le fichier openrc.sh  
+Mettez ce fichier dans votre VM devstack, dans le home de l'utilisateur pfi3000  
+Mettez en dur votre mot de passe (secret) dans ce fichier à la place de la question  
+
