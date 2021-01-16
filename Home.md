@@ -98,7 +98,8 @@ cd $HOME
 
 git clone https://opendev.org/openstack/devstack
 cd devstack
-echo '[[local|localrc]]
+echo '
+[[local|localrc]]
 ADMIN_PASSWORD=secret
 DATABASE_PASSWORD=$ADMIN_PASSWORD
 RABBIT_PASSWORD=$ADMIN_PASSWORD
