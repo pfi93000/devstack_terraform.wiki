@@ -91,6 +91,8 @@ Connection/SSH/Auth - Private key file for authentication: https://github.com/pf
 Session - Saved Sessions - Devstack     puis   Save    puis Open  
 Accepter l'empreinte  
 
+Remarque : Vous pouvez créer votre propre couple de clés SSH privée/publique, avec PUTTYGEN. Il faudra adapter la ligne 'ssh_authorized_keys' du fichier cloud-config.yaml avec la clé publique et refaire la VM. La clé privée sera à mettre dans PuTTY.  
+
 ### Installer devstack
 ```console
 sudo su - stack
