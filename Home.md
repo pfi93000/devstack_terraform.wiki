@@ -83,7 +83,7 @@ https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
 Hostname :  devstack.mshome.net  
 Port : 22  
 Connection/Data - Auto-login username : pfi93000  
-Connection/SSH/Auth - Private key file for authentication: _clé privée_  
+Connection/SSH/Auth - Private key file for authentication: https://github.com/pfi93000/devstack_terraform/blob/main/cl%C3%A9%20priv%C3%A9e.ppk  
 Session - Saved Sessions - Devstack     puis   Save    puis Open  
 Accepter l'empreinte  
 
