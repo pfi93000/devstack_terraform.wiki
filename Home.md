@@ -72,3 +72,17 @@ Puis lancer la commande suivante :
 ```console
 multipass launch --name devstack -c 3 -d 40G -m 5G --cloud-init cloud-config.yaml 18.04
 ```
+et vérifier la création de la VM avec la commande suivante :  
+```console
+cat C:\Windows\System32\drivers\etc\hosts.ics
+```
+
+### PuTTY
+https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
+Hostname :  devstack.mshome.net
+Port : 22
+Connection/Data - Auto-login username : pfi93000
+Connection/SSH/Auth - Private key file for authentication: _clé privée_
+Session - Saved Sessions - Devstack     puis   Save    puis Open
+Accepter l'empreinte
+
