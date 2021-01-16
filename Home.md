@@ -79,10 +79,30 @@ cat C:\Windows\System32\drivers\etc\hosts.ics
 
 ### PuTTY
 https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html
-Hostname :  devstack.mshome.net
-Port : 22
-Connection/Data - Auto-login username : pfi93000
-Connection/SSH/Auth - Private key file for authentication: _clé privée_
-Session - Saved Sessions - Devstack     puis   Save    puis Open
-Accepter l'empreinte
 
+Hostname :  devstack.mshome.net  
+Port : 22  
+Connection/Data - Auto-login username : pfi93000  
+Connection/SSH/Auth - Private key file for authentication: _clé privée_  
+Session - Saved Sessions - Devstack     puis   Save    puis Open  
+Accepter l'empreinte  
+
+### Installer devstack
+```console
+sudo su - stack
+cd $HOME
+
+git clone https://opendev.org/openstack/devstack
+cd devstack
+echo '[[local|localrc]]
+ADMIN_PASSWORD=secret
+DATABASE_PASSWORD=$ADMIN_PASSWORD
+RABBIT_PASSWORD=$ADMIN_PASSWORD
+SERVICE_PASSWORD=$ADMIN_PASSWORD' > local.conf
+
+# correction non officielle
+sed -i '/cmd_pip..upgrade/s/\\/--ignore-installed wheel \\/' inc/python
+
+./stack.sh
+# et attendre 1h30
+```
