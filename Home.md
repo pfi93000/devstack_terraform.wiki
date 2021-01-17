@@ -126,8 +126,9 @@ export OFFLINE=True
 ### Téléchargement du fichier openrc.sh
 http://devstack.mshome.net/dashboard  
 admin  /  secret  
-cliquer en haut à droite, sur admin, puis télécharger le "fichier OpenStack RC"  
-Mettez ce fichier dans votre VM devstack, dans le home de l'utilisateur pfi3000  
+en haut à gauche, choisir le projet admin
+cliquer en haut à droite sur l'utilisateur admin, puis télécharger le "fichier OpenStack RC"  
+Mettez ce fichier dans votre VM devstack, dans le home de l'utilisateur pfi3000, sous le nom /home/pfi93000/admin-openrc.sh
 Mettez en dur votre mot de passe (secret) dans ce fichier à la place de la question  
 
 ## Installer terraform
@@ -153,6 +154,11 @@ cd $HOME/code
 ```console
 cd $HOME/code
 echo 'terraform {
+  # OpenStack uniquement
+  #backend "swift" {
+  #  container         = "terraform-state"
+  #  archive_container = "terraform-state-archive"
+  #}
   required_providers {
     openstack = {
       source = "terraform-provider-openstack/openstack"
