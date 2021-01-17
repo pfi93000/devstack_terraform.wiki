@@ -117,7 +117,7 @@ sed -i '/cmd_pip..upgrade/s/\\/--ignore-installed wheel \\/' inc/python
 ### Téléchargement du fichier openrc.sh
 http://devstack.mshome.net/dashboard  
 admin  /  secret  
-cliquer en haut à droite, sur admin, puis télécharger le fichier openrc.sh  
+cliquer en haut à droite, sur admin, puis télécharger le "fichier OpenStack RC"  
 Mettez ce fichier dans votre VM devstack, dans le home de l'utilisateur pfi3000  
 Mettez en dur votre mot de passe (secret) dans ce fichier à la place de la question  
 
