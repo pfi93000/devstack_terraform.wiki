@@ -114,6 +114,14 @@ sed -i '/cmd_pip..upgrade/s/\\/--ignore-installed wheel \\/' inc/python
 # et attendre 1h30
 ```
 
+Remarque : Devstack n'aime pas les changements d'IP de notre VM, et cela va arriver. Il faudra alors lancer la commande suivante, avant de refaire aussi l'étape Téléchargement du fichier openrc.sh :  
+```console
+sudo su - stack
+cd devstack
+export OFFLINE=True
+./unstack.sh && ./stack.sh
+```
+
 ### Téléchargement du fichier openrc.sh
 http://devstack.mshome.net/dashboard  
 admin  /  secret  
