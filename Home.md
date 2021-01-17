@@ -118,6 +118,7 @@ Remarque : Devstack n'aime pas les changements d'IP de notre VM, et cela va arri
 ```console
 sudo su - stack
 cd devstack
+if ! grep pip.20.3 /opt/stack/tempest/requirements.txt ; then echo 'pip<20.3' >> /opt/stack/tempest/requirements.txt ; fi
 export OFFLINE=True
 ./unstack.sh && ./stack.sh
 ```
