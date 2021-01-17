@@ -169,3 +169,30 @@ echo 'terraform {
 ' > terraform.tf
 terraform init
 ```
+
+### terraform plan
+echo 'provider "openstack" {
+  # Configuration options
+} ' > providers.tf
+
+echo 'variable "reseau_externe" {
+  default = "public"
+  type    = string
+}' > variables.tf
+
+echo '#https://registry.terraform.io/providers/terraform-provider-openstack/openstack/latest/docs
+
+data "openstack_networking_network_v2" "network" {
+  name = var.reseau_externe
+}' > main.tf
+
+echo 'output "id" {
+  value = data.openstack_networking_network_v2.network.id
+}' > outputs.tf
+
+source /home/pfi93000/admin-openrc.sh
+terraform plan -out plan.txt
+
+### terraform apply
+terraform apply "plan.txt"
+
