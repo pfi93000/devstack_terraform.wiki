@@ -130,3 +130,36 @@ cliquer en haut à droite, sur admin, puis télécharger le "fichier OpenStack R
 Mettez ce fichier dans votre VM devstack, dans le home de l'utilisateur pfi3000  
 Mettez en dur votre mot de passe (secret) dans ce fichier à la place de la question  
 
+## Installer terraform
+### Installation de terraform et du plug-in openstack à la main
+```console
+sudo su - pfi93000
+mkdir -p $HOME/.local/bin
+source $HOME/.profile
+cd $HOME/.local/bin
+wget https://releases.hashicorp.com/terraform/0.14.4/terraform_0.14.4_linux_amd64.zip
+unzip terraform_*.zip
+terraform -version
+
+mkdir $HOME/code
+cd $HOME/code
+mkdir -p terraform.d/plugins/registry.terraform.io/terraform-provider-openstack
+cd terraform.d/plugins/registry.terraform.io/terraform-provider-openstack
+wget https://releases.hashicorp.com/terraform-provider-openstack/1.35.0/terraform-provider-openstack_1.35.0_linux_amd64.zip
+cd $HOME/code
+```
+
+### terraform init
+```console
+cd $HOME/code
+echo 'terraform {
+  required_providers {
+    openstack = {
+      source = "terraform-provider-openstack/openstack"
+      version = "1.35.0"
+    }
+  }
+}
+' > terraform.tf
+terraform init
+```
