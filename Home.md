@@ -171,6 +171,7 @@ terraform init
 ```
 
 ### terraform plan
+```console
 echo 'provider "openstack" {
   # Configuration options
 } ' > providers.tf
@@ -192,7 +193,10 @@ echo 'output "id" {
 
 source /home/pfi93000/admin-openrc.sh
 terraform plan -out plan.txt
+```
 
 ### terraform apply
+```console
 terraform apply "plan.txt"
+```
 
