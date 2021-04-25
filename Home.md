@@ -11,7 +11,7 @@
 ### Installer multipass
 https://multipass.run/  
 
-puis lancer la commande suivante pour vérifier que Ubuntu 18.04 est toujours disponible  
+puis lancer, dans une fenêtre PowerShell, la commande suivante pour vérifier que Ubuntu 18.04 est toujours disponible  
 ```console
 multipass find
 ```
